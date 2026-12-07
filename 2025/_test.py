@@ -1,6 +1,21 @@
 # MODULES
 from _equality_checker import equals
 
+# WINDOWS: turn on ANSI escape sequence processing for this console. Windows leaves it off by
+# default, in which case the color codes below print as literal garbage (e.g. "←[91m----- TEST 1
+# FAILED"). Some shells switch it on for us (interactive PowerShell does), but others do not
+# (Git Bash, cmd), which is why the colors work on some machines but not others.
+import os
+if os.name == 'nt':
+  import ctypes
+  ENABLE_VIRTUAL_TERMINAL_PROCESSING = 0x0004
+  kernel32 = ctypes.windll.kernel32
+  for std_handle in (-11, -12):                                   # STD_OUTPUT_HANDLE, STD_ERROR_HANDLE
+    handle = kernel32.GetStdHandle(std_handle)
+    mode = ctypes.c_uint32()
+    if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):        # fails (0) if redirected to a file or pipe
+      kernel32.SetConsoleMode(handle, mode.value | ENABLE_VIRTUAL_TERMINAL_PROCESSING)
+
 # REFERENCE:
 # https://stackoverflow.com/questions/287871/how-do-i-print-colored-text-to-the-terminal
 

@@ -1,0 +1,11 @@
+{
+  // Workspace-only: turn off AI inline/ghost-text autocomplete for this repo.
+  // Global defaults elsewhere are unaffected.
+  "github.copilot.enable": {
+    "*": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  // Belt-and-braces: blocks ghost text from any other provider too
+  // (e.g. the OpenAI/Codex extension).
+  "editor.inlineSuggest.enabled": false
+}
