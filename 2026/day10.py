@@ -341,10 +341,10 @@ def multiple_maze_traversal(part, input_str, DEBUG = False, *args):
     # BFS outward and save the minimum distance for each coordinate back to the shelter.
     for shelter in SHELTERS:
       SECTION_DATA = { "shelter_location": shelter }
-      stack = [ (shelter, 0) ]
+      Q = deque([(shelter, 0)])                                       # deque inits with a LIST of elements, even if only 1
       DISTANCE_TO_SHELTER_BY_COORDS = {}
-      while stack:
-        ((r, c), moves) = stack.pop()
+      while Q:
+        ((r, c), moves) = Q.popleft()
         if (r, c) in DISTANCE_TO_SHELTER_BY_COORDS: continue
         DISTANCE_TO_SHELTER_BY_COORDS[(r, c)] = moves
         if REGION[r][c] == "@":
@@ -352,7 +352,7 @@ def multiple_maze_traversal(part, input_str, DEBUG = False, *args):
         for (dr, dc) in DELTAS.values():
           nr, nc = r + dr, c + dc
           if (0 <= nr < H and 0 <= nc < W) and REGION[nr][nc] != "#":
-            stack.append(((nr, nc), moves + 1))
+            Q.append(((nr, nc), moves + 1))
       SECTION_DATA["distance_to_shelter_by_coords"] = DISTANCE_TO_SHELTER_BY_COORDS
       DATA["REGION_DATA"].append(SECTION_DATA)
 
@@ -424,7 +424,7 @@ def multiple_maze_traversal(part, input_str, DEBUG = False, *args):
 
       VISITED = set()
       while not PQ.empty():
-        (cost_of_theoretical_lower_bound, state) = PQ.get()
+        (cost_of_theoretical_lower_bound_minus_num_moves, state) = PQ.get()
         (moves, robot_positions) = state
 
         robot_positions_tuple = tuple([ tuple(pos) for pos in robot_positions ])
