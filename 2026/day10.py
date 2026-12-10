@@ -389,6 +389,12 @@ def multiple_maze_traversal(part, input_str, DEBUG = False, *args):
 
       # A* heuristic: the theoretical lower bound of the length of the solution based on the current state.
       # This is equal to the number of moves made so far + the max distance to goal among all robots.
+      #
+      # AI suggests further optimizing by tiebreaking equal heuristic values by preferring the higher move count
+      # (lower max_distance_to_goal), which would favor deeper exploration. Notably, no matter how you do it,
+      # since the primary priority value is still the heuristic value, you don't lose the optimality guarantee.
+      # I didn't implement this, though, because I didn't want to bother figuring out the syntax to give the PQ
+      # multiple calculations for determining priority - it was yelling at me about how it only expects the one value.
       def heuristic(moves, robot_positions):
         max_distance_to_goal = 0
         for i in range(num_robots):
